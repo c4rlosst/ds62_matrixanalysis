@@ -19,6 +19,15 @@ def xy_from_grid(grid, normalize=True):
     return m[(2, 0)] + m[(0, 2)], float(np.hypot(m[(2, 0)] - m[(0, 2)], 2 * m[(1, 1)]))
 
 
+def paper_scale():
+    """Constant c with Table I ~ c * (Eq. 31 value), fitted on M and W (geometric mean)."""
+    ratios = []
+    for name, grid in (("M", FIG2_M), ("W", FIG2_W)):
+        X, Y = xy_from_grid(grid)
+        ratios += [TABLE_I[name][0] / X, TABLE_I[name][1] / Y]
+    return float(np.exp(np.mean(np.log(ratios))))
+
+
 def main():
     print("Fig. 2 grids vs Table I")
     print(f"{'':3}{'mu00':>7}{'X (Eq.31)':>12}{'Y (Eq.31)':>12}"
